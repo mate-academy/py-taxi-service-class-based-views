@@ -1,9 +1,11 @@
 from django.shortcuts import render
+from django.http import HttpRequest, HttpResponse
+from django.views import generic
 
 from taxi.models import Driver, Car, Manufacturer
 
 
-def index(request):
+def index(request: HttpRequest) -> HttpResponse:
     """View function for the home page of the site."""
 
     context = {
@@ -13,3 +15,27 @@ def index(request):
     }
 
     return render(request, "taxi/index.html", context=context)
+
+
+class ManufarturerListView(generic.ListView):
+    model = Manufacturer
+    paginate_by = 5
+
+
+class CarListView(generic.ListView):
+    model = Car
+    queryset = Car.objects.select_related("manufacturer")
+    paginate_by = 5
+
+
+class DriverListView(generic.ListView):
+    model = Driver
+    paginate_by = 5
+
+
+class CarDetailView(generic.DetailView):
+    model = Car
+
+
+class DriverDetailView(generic.DetailView):
+    model = Driver

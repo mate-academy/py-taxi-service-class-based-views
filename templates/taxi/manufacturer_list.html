@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block  title %}
+  <title>Manufacturers</title>
+{% endblock  %}
+
+{% block content  %}
+  {% if manufacturer_list %}
+    <h1>Manufacturers</h1>
+  {% else %}
+    <h1>Manufacturer list is empty</h1>
+  {% endif %}
+
+  <table class="table table-hover table-sm">
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">Name</th>
+        <th scope="col">Country</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for manufacturer in manufacturer_list %}
+        <tr>
+          <td>{{ manufacturer.id }}</td>
+          <td>{{ manufacturer.name }}</td>
+          <td>{{ manufacturer.country }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock  %}

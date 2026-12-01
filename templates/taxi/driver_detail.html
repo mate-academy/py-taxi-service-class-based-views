@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}
+  <title>Driver Details | Taxi Service</title>
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-2">
+
+  <div class="row justify-content-center">
+    <div class="col-md-9 col-lg-7">
+
+      <div class="card shadow-sm border-0 rounded-lg">
+
+        <!-- Card Header -->
+        <div class="card-header bg-primary text-white text-center py-3">
+          <h4 class="mb-0">Driver Details</h4>
+        </div>
+
+        <!-- Card Body -->
+        <div class="card-body p-2 p-md-3">
+
+          <!-- Driver Profile -->
+          <div class="text-center mb-4">
+
+            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mx-auto mb-3"
+                 style="width: 85px; height: 85px; font-size: 28px;">
+              <strong>{{ driver.first_name|first }}{{ driver.last_name|first }}</strong>
+            </div>
+
+            <h2 class="font-weight-bold text-primary mb-1">
+              {{ driver.first_name }} {{ driver.last_name }}
+            </h2>
+
+            <span class="badge badge-success">Taxi Driver</span>
+
+          </div>
+
+          <hr>
+
+          <!-- Driver Information -->
+          <h5 class="text-secondary font-weight-bold mb-3">
+            Driver Information
+          </h5>
+
+          <div class="bg-light rounded p-3 mb-4">
+
+            <div class="row mb-3">
+              <div class="col-5 text-muted">Username:</div>
+              <div class="col-7 font-weight-bold">{{ driver.username }}</div>
+            </div>
+
+            <div class="row">
+              <div class="col-5 text-muted">License:</div>
+              <div class="col-7 font-weight-bold">{{ driver.license_number }}</div>
+            </div>
+
+          </div>
+
+          <!-- Assigned Cars -->
+          <h5 class="text-secondary font-weight-bold mb-3">
+            Assigned Cars
+            <span class="badge badge-primary ml-1">
+              {{ driver.cars.count }}
+            </span>
+          </h5>
+
+          {% if driver.cars.exists %}
+
+            <div class="list-group list-group-flush">
+
+              {% for car in driver.cars.all %}
+
+                <div class="list-group-item px-0">
+
+                  <div class="d-flex align-items-center">
+
+                    <div class="rounded-circle bg-warning text-dark d-flex align-items-center justify-content-center mr-3"
+                         style="width: 45px; height: 45px; min-width: 45px;">
+                      <strong>🚕</strong>
+                    </div>
+
+                    <div>
+                      <h6 class="font-weight-bold mb-1">
+                        <a href="{% url 'taxi:car-detail' car.id %}">{{ car.model }}</a>
+                      </h6>
+
+                      <small class="text-muted">
+                        {{ car.manufacturer.name }}
+                        ({{ car.manufacturer.country }})
+                      </small>
+                    </div>
+
+                  </div>
+
+                </div>
+
+              {% endfor %}
+
+            </div>
+
+          {% else %}
+
+            <div class="alert alert-warning mb-0">
+              This driver is not assigned to any cars yet.
+            </div>
+
+          {% endif %}
+
+        </div>
+
+        <!-- Card Footer -->
+        <div class="card-footer bg-white text-center py-3">
+          <a href="{% url 'taxi:driver-list' %}" class="btn btn-outline-primary">
+            Back to Drivers
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
