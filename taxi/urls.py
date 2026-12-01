@@ -6,7 +6,7 @@ urlpatterns = [
     path("", views.index, name="index"),
     path(
         "manufacturers/",
-        views.ManufarturerListView.as_view(),
+        views.ManufacturerListView.as_view(),
         name="manufacturer-list"
     ),
     path(

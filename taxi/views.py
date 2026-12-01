@@ -17,9 +17,10 @@ def index(request: HttpRequest) -> HttpResponse:
     return render(request, "taxi/index.html", context=context)
 
 
-class ManufarturerListView(generic.ListView):
+class ManufacturerListView(generic.ListView):
     model = Manufacturer
     paginate_by = 5
+    queryset = Manufacturer.objects.order_by("name")
 
 
 class CarListView(generic.ListView):
@@ -39,3 +40,5 @@ class CarDetailView(generic.DetailView):
 
 class DriverDetailView(generic.DetailView):
     model = Driver
+    queryset = Driver.objects.prefetch_related("cars__manufacturer")
+
