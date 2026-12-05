@@ -5,7 +5,9 @@
   {% for driver in car.drivers.all %}
     <ul>
       <li>
-        {{ driver.first_name }}
+        <strong>Driver first name: </strong> {{ driver.first_name }}<br>
+        <strong>Cars production country: </strong>{{ car.manufacturer.country }}<br>
+        <strong>Manufacturer: </strong>{{ car.manufacturer }}<br>
       </li>
     </ul>
   {% endfor %}

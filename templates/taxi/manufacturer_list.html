@@ -1,7 +1,21 @@
 {% extends "base.html" %}
 {% block content %}
-  <h2>Cars</h2>
-  {% for manufacturer in manufacturer_list %}
-    <a href="{% url 'taxi:index' %}">{{ manufacturer.name }}<br></a>
-  {% endfor %}
+  <h2>Manufacturers</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Name</th><th>Country</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for manufacturer in manufacturer_list %}
+        <tr>
+          <td>{{ manufacturer.id }}</td>
+          <td>{{ manufacturer.name }}</td>
+          <td>{{ manufacturer.country }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
 {% endblock %}
