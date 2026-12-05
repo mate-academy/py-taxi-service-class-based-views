@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>{{ car.model }}</h1>
+  {{ car.manufacturer }}<br>
+  {% for driver in car.drivers.all %}
+    <ul>
+      <li>
+        {{ driver.first_name }}
+      </li>
+    </ul>
+  {% endfor %}
+{% endblock %}

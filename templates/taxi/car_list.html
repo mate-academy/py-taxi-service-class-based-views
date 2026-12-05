@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Cars</h2>
+  {% for car in car_list %}
+    <a href="{% url 'taxi:car-detail' pk=car.pk %}">{{ car.model }}</a><br>
+  {% endfor %}
+{% endblock %}
