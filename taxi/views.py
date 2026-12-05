@@ -18,7 +18,7 @@ def index(request):
 
 class ManufacturerListView(generic.ListView):
     model = Manufacturer
-    queryset = Manufacturer.objects.all().order_by("id")
+    queryset = Manufacturer.objects.all().order_by("name")
     paginate_by = 5
     template_name = "taxi/manufacturer_list.html"
 
@@ -32,7 +32,6 @@ class CarListView(generic.ListView):
 
 class CarDetailView(generic.DetailView):
     model = Car
-    # template_name = "taxi/car_detail.html"
 
 
 class DriverListView(generic.ListView):
@@ -44,4 +43,4 @@ class DriverListView(generic.ListView):
 
 class DriverDetailView(generic.DetailView):
     model = Driver
-    queryset = Driver.objects.prefetch_related("cars")
+    queryset = Driver.objects.prefetch_related("cars__manufacturer")
