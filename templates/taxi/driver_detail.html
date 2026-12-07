@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Driver details</h1>
+
+  <p>
+    Username: {{ driver.username }}
+  </p>
+
+  <p>
+    First name: {{ driver.first_name }}
+  </p>
+
+  <p>
+    Last name: {{ driver.last_name }}
+  </p>
+
+  <p>
+    License number: {{ driver.license_number }}
+  </p>
+
+  <h2>Cars</h2>
+
+  <table>
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Model</th>
+      <th>Manufacturer</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    {% for car in driver.cars.all %}
+      <tr>
+        <td>{{ car.id }}</td>
+        <td>{{ car.model }}</td>
+        <td>{{ car.manufacturer.name }}</td>
+      </tr>
+    {% empty %}
+      <tr>
+        <td colspan="3">This driver has no cars.</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
