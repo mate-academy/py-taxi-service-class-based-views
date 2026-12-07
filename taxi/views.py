@@ -41,5 +41,3 @@ class DriverDetailView(generic.DetailView):
     queryset = Driver.objects.prefetch_related(
         "cars__manufacturer"
     )
-
-
