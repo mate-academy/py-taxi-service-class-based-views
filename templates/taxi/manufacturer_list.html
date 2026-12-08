@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>The Manufacturer List:</h1>
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Country</th>
+      </tr>
+      {% if manufacturer_list %}
+      {% for manufacturer in manufacturer_list %}
+      <tr>
+        <td>{{ manufacturer.name }}</td>
+        <td>{{ manufacturer.country }}</td>
+      </tr>
+      {% endfor %}
+      {% else %}
+        <p>There are no manufacturers!</p>
+      {% endif %}
+    </table>
+{% endblock %}

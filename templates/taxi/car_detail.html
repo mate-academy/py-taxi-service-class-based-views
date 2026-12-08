@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Detail information about the car.</h1>
+  <br>
+  <p><span style="font-weight: 600">Name manufacturer:</span> {{ car.manufacturer.name }}</p>
+  <p><span style="font-weight: 600">Country manufacturer:</span> {{ car.manufacturer.country }}</p>
+  <p><span style="font-weight: 600">Drivers:</span></p>
+  {% for driver in car.drivers.all %}
+    <ul>
+      <li>{{ driver.first_name }} {{ driver.last_name }} ({{ driver.username }})</li>
+    </ul>
+  {% endfor %}
+{% endblock %}
