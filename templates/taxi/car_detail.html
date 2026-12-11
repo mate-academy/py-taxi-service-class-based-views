@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+     <p>
+       {{ object.manufacturer.name }},
+       {{ object.manufacturer.country }},
+       {% for driver in object.drivers.all %}
+         {{ driver }}
+       {% endfor %}
+     </p>
+{% endblock %}
