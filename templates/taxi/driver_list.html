@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {% for driver in driver_list %}
+     <a href="{% url 'driver_detail' driver.username %}">{{ driver }}</a>
+  {% endfor %}
+{% endblock %}
