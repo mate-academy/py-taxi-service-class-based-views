@@ -2,6 +2,6 @@
 
 {% block content %}
   {% for driver in driver_list %}
-     <a href="{% url 'driver_detail' driver.username %}">{{ driver }}</a>
+     <a href="{% url 'taxi:driver-detail' driver.pk %}">{{ driver }}</a>
   {% endfor %}
 {% endblock %}
