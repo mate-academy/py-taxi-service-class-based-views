@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>{{ car.model }}</h1>
+  <p><strong>ID:</strong> {{ car.id }}</p>
+  <p>
+    <strong>Manufacturer:</strong>
+    {{ car.manufacturer.name }} ({{ car.manufacturer.country }})
+  </p>
+  <h2>Drivers</h2>
+  <ul>
+    {% for driver in car.drivers.all %}
+      <li>
+        {{ driver.username }}: {{ driver.first_name }} {{ driver.last_name }},
+        license {{ driver.license_number }}
+      </li>
+    {% empty %}
+      <li>This car has no drivers.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

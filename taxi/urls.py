@@ -1,6 +1,11 @@
 from django.urls import path
 
-from .views import index, CarListView, ManufacturerListView
+from .views import (
+    index,
+    CarDetailView,
+    CarListView,
+    ManufacturerListView,
+)
 
 urlpatterns = [
     path("", index, name="index"),
@@ -10,6 +15,7 @@ urlpatterns = [
         name="manufacturer-list",
     ),
     path("cars/", CarListView.as_view(), name="car-list"),
+    path("cars/<int:pk>/", CarDetailView.as_view(), name="car-detail"),
 ]
 
 app_name = "taxi"
