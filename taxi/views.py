@@ -33,3 +33,9 @@ class CarDetailView(generic.DetailView):
     queryset = Car.objects.select_related("manufacturer").prefetch_related(
         "drivers"
     )
+
+
+class DriverListView(generic.ListView):
+    model = Driver
+    queryset = Driver.objects.all().order_by("id")
+    paginate_by = 5
