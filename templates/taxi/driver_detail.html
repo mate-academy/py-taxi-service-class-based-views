@@ -1,0 +1,42 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>{{ driver.username }}</h1>
+
+  <p>
+    <strong>First name:</strong> {{ driver.first_name }}
+  </p>
+  <p>
+    <strong>Last name:</strong> {{ driver.last_name }}
+  </p>
+  <p>
+    <strong>License number:</strong> {{ driver.license_number }}
+  </p>
+  <p>
+    <strong>Is staff:</strong> {{ driver.is_staff }}
+  </p>
+
+  <h2>Cars</h2>
+
+  {% for car in driver.cars.all %}
+    <hr>
+    <p>
+      <strong>Model:</strong>
+      <a href="{% url 'taxi:car-detail' pk=car.id %}">
+        {{ car.model }}
+      </a>
+    </p>
+    <p>
+      <strong>Manufacturer:</strong>
+      {{ car.manufacturer.name }}
+    </p>
+    <p>
+      <strong>Country:</strong>
+      {{ car.manufacturer.country }}
+    </p>
+  {% empty %}
+    <p>This driver has no cars.</p>
+  {% endfor %}
+{% endblock %}
+
