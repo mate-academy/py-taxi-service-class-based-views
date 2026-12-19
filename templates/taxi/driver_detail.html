@@ -11,7 +11,7 @@
     <ul>
       {% for car in driver.cars.all %}
         <li>
-          <a href="{% url 'taxi:cars-detail' pk=car.id %}">{{ car.model }}</a>
+          <a href="{% url 'taxi:car-detail' pk=car.id %}">{{ car.model }}</a>
           ({{ car.manufacturer.name }}, {{ car.manufacturer.country }})
         </li>
       {% endfor %}
