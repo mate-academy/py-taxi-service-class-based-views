@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}#{{ driver.id }}, {{ driver.username }}{% endblock %}
+{% block content %}
+  <h1>#{{ driver.id }}, {{ driver.username }}</h1>
+  {% with cars=driver.cars.all %}
+    {% if cars %}
+      <h2>Cars</h2>
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Model</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for car in cars %}
+              <tr>
+                <td>{{ car.id }}</td>
+                <td>{{ car.model }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  {% endwith %}
+{% endblock %}
