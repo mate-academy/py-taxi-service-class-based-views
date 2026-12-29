@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Driver list{% endblock %}
+{% block content %}
+  <h1>Driver list</h1>
+  {% if driver_list %}
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Username</th>
+            <th scope="col">License number</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for driver in driver_list %}
+            <tr>
+              <td>{{ driver.id }}</td>
+              <td><a href="{% url "taxi:driver-detail" driver.id %}">{{ driver.username }}</a></td>
+              <td>{{ driver.license_number }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>No data</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}#{{ car.id }}, {{ car.model }}{% endblock %}
+{% block content %}
+  <h1>#{{ car.id }}, {{ car.model }}</h1>
+  {% if car.manufacturer %}
+    <h2>Manufacturer</h2>
+    <ul>
+      <li>Name: {{ car.manufacturer.name }}</li>
+      <li>Country: {{ car.manufacturer.country }}</li>
+    </ul>
+  {% endif %}
+  {% with drivers=car.drivers.all %}
+    {% if drivers %}
+      <h2>Drivers</h2>
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">License number</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for driver in drivers %}
+              <tr>
+                <td>{{ driver.id }}</td>
+                <td>{{ driver.license_number }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  {% endwith %}
+{% endblock %}
