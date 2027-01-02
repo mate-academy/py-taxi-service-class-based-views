@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div>
+  <p>{{ object.model }}</p>
+  <p>{{ object.manufacturer.name }}</p>
+  <p>{{ object.manufacturer.country }}</p>
+  {% for driver in object.drivers.all %}
+    <p>{{ driver.first_name }}</p>
+    <p>{{ driver.last_name }}</p>
+    <p>{{ driver.license_number }}</p>
+    {% empty %}
+    <p>There is no information about driver to be show here.</p>
+  {% endfor %}
+</div>
+{% endblock %}

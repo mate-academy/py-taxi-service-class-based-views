@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<table>
+  {% for manufacturer in manufacturer_list %}
+    <tr>
+      <td>
+        <p>{{ manufacturer.name }}</p>
+      </td>
+      <td>
+        <p>{{ manufacturer.country }}</p>
+      </td>
+    </tr>
+  {% empty %}
+  <p>There is no manufacturer info available here.</p>
+  {% endfor %}
+</table>
+{% endblock %}
