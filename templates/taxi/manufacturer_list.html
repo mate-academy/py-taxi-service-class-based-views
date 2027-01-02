@@ -1,15 +1,22 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <h1>Manufacturer list</h1>
+  <h1 class="table-header">Manufacturer list</h1>
   {% if manufacturer_list %}
-    <ul>
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Country</th>
+      </tr>
       {% for manufacturer in manufacturer_list %}
-        <li>
-          {{ manufacturer.name }}, {{ manufacturer.country }}
-        </li>
+        <tr>
+          <td>{{ manufacturer.id }}</td>
+          <td><b>{{ manufacturer.name }}</b></td>
+          <td>{{ manufacturer.country }}</td>
+        </tr>
       {% endfor %}
-    </ul>
+    </table>
   {% else %}
     <p>There are no manufacturers</p>
   {% endif %}
