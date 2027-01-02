@@ -1,3 +1,98 @@
 body {
     margin-top: 20px;
 }
+
+.content-area {
+    min-height: 380px;
+}
+
+.table-header {
+    text-align: center;
+    margin-bottom: 20px
+}
+
+table {
+    width: 85%;
+    margin: 0 auto;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    text-align: left;
+    overflow-wrap: break-word;
+}
+
+th {
+    background: steelblue;
+    color: white;
+}
+
+tbody tr:hover {
+    background: #eee;
+}
+
+th:first-child,
+td:first-child {
+    width: 10%;
+}
+
+.sidebar-nav {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    list-style: none;
+    margin-top: 70px;
+}
+
+.sidebar-nav li {
+    width: 150px;
+    background: whitesmoke;
+    border: 1px solid #ddd;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.sidebar-nav a {
+    display: block;
+    padding: 10px 16px;
+    text-decoration: none;
+    border-radius: 14px;
+}
+
+.sidebar-nav a:hover {
+    background: #eee;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 0;
+    list-style: none;
+}
+
+.pagination .page-link {
+    display: block;
+    padding: 8px 14px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+}
+
+.pagination .page-link:hover {
+    background: #eee;
+}
+
+.pagination .active .page-link {
+    background: royalblue;
+    color: white;
+}
+
+.pagination .disabled .page-link {
+    color: #aaa;
+    pointer-events: none;
+}
