@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<table>
+  {% for car in car_list %}
+    <tr>
+      <td>
+        <a href="{% url 'taxi:car-detail' car.id %}">{{ car.id }}</a>
+      </td>
+    </tr>
+  {% empty%}
+  <p>There is no car information to show here.</p>
+  {% endfor %}
+</table>
+{% endblock %}
