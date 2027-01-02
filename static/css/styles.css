@@ -1,3 +1,61 @@
 body {
     margin-top: 20px;
 }
+
+.content-area {
+    min-height: 360px;
+}
+
+.sidebar-nav {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    list-style: none;
+}
+
+.sidebar-nav li {
+    border: 1px solid #ddd;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.sidebar-nav a {
+    display: block;
+    padding: 10px 16px;
+    text-decoration: none;
+    border-radius: 14px;
+}
+
+.sidebar-nav a:hover {
+    background: #eee;
+}
+
+.pagination {
+    display: flex;
+    gap: 6px;
+    margin: 20px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pagination .page-link {
+    display: block;
+    padding: 8px 14px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+}
+
+.pagination .page-link:hover {
+    background: #eee;
+}
+
+.pagination .active .page-link {
+    background: royalblue;
+    color: white;
+}
+
+.pagination .disabled .page-link {
+    color: #aaa;
+    pointer-events: none;
+}
